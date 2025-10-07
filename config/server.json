@@ -1,0 +1,167 @@
+{
+  "name": "s3-storage",
+  "version": "0.1.0",
+  "description": "AWS S3 storage operations via MCP",
+  "transport": "stdio",
+  "tools": [
+    {
+      "name": "list_objects",
+      "description": "List objects in S3 bucket with optional prefix filtering",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "bucket": {
+            "type": "string",
+            "description": "S3 bucket name"
+          },
+          "prefix": {
+            "type": "string",
+            "description": "Optional prefix to filter objects"
+          },
+          "max_results": {
+            "type": "integer",
+            "description": "Maximum number of objects to return",
+            "default": 1000
+          },
+          "continuation_token": {
+            "type": "string",
+            "description": "Token for pagination"
+          }
+        },
+        "required": ["bucket"]
+      }
+    },
+    {
+      "name": "get_object",
+      "description": "Retrieve an object from S3 bucket",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "bucket": {
+            "type": "string",
+            "description": "S3 bucket name"
+          },
+          "key": {
+            "type": "string",
+            "description": "S3 object key"
+          }
+        },
+        "required": ["bucket", "key"]
+      }
+    },
+    {
+      "name": "put_object",
+      "description": "Upload an object to S3 bucket",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "bucket": {
+            "type": "string",
+            "description": "S3 bucket name"
+          },
+          "key": {
+            "type": "string",
+            "description": "S3 object key"
+          },
+          "content": {
+            "type": "string",
+            "description": "Base64-encoded content"
+          },
+          "content_type": {
+            "type": "string",
+            "description": "MIME type of the content"
+          },
+          "metadata": {
+            "type": "object",
+            "description": "Object metadata key-value pairs"
+          }
+        },
+        "required": ["bucket", "key", "content"]
+      }
+    },
+    {
+      "name": "get_metadata",
+      "description": "Get metadata for an S3 object",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "bucket": {
+            "type": "string",
+            "description": "S3 bucket name"
+          },
+          "key": {
+            "type": "string",
+            "description": "S3 object key"
+          }
+        },
+        "required": ["bucket", "key"]
+      }
+    },
+    {
+      "name": "update_metadata",
+      "description": "Update metadata for an S3 object",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "bucket": {
+            "type": "string",
+            "description": "S3 bucket name"
+          },
+          "key": {
+            "type": "string",
+            "description": "S3 object key"
+          },
+          "metadata": {
+            "type": "object",
+            "description": "New metadata key-value pairs"
+          }
+        },
+        "required": ["bucket", "key", "metadata"]
+      }
+    },
+    {
+      "name": "move_object",
+      "description": "Move an object from one location to another in S3",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "source_bucket": {
+            "type": "string",
+            "description": "Source bucket name"
+          },
+          "source_key": {
+            "type": "string",
+            "description": "Source object key"
+          },
+          "dest_bucket": {
+            "type": "string",
+            "description": "Destination bucket name"
+          },
+          "dest_key": {
+            "type": "string",
+            "description": "Destination object key"
+          }
+        },
+        "required": ["source_bucket", "source_key", "dest_bucket", "dest_key"]
+      }
+    },
+    {
+      "name": "delete_object",
+      "description": "Delete an object from S3 bucket",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "bucket": {
+            "type": "string",
+            "description": "S3 bucket name"
+          },
+          "key": {
+            "type": "string",
+            "description": "S3 object key"
+          }
+        },
+        "required": ["bucket", "key"]
+      }
+    }
+  ]
+}
