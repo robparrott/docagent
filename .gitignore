@@ -52,3 +52,11 @@ mcp-debug.log
 # Local testing data
 test-data/
 *.pdf
+
+# Local session summaries (may contain sensitive info)
+claudedocs/*-complete.md
+claudedocs/*-summary.md
+claudedocs/pre-commit-security-audit.md
+
+# Serena MCP state
+.serena/
